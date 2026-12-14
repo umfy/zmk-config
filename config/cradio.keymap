@@ -14,13 +14,12 @@
 #define COLMAK 0
 #define QWERTY 1
 #define GAME 2
-#define GAME_ALT 3
-#define ARROWS 4
-#define SYMBOL 5
-#define NUMBER 6
-#define ARROWS_MIRROR 7
-#define SYSTEM 8
-#define FMWARE 9
+#define ARROWS 3
+#define SYMBOL 4
+#define NUMBER 5
+#define ARROWS_MIRROR 6
+#define SYSTEM 7
+#define FMWARE 8
 
 // -----------------
 
@@ -46,7 +45,7 @@
         };
 
         colemak {
-            bindings = <&to 0>;
+            bindings = <&to COLMAK>;
             key-positions = <20 21 22 23>;
         };
     };
@@ -82,109 +81,94 @@
             //                               | NUM/ENT | ARR/SPC |            | ARR/TAB | SYM/ESC |
 
             bindings = <
-&kp Q        &kp W       &kp F        &kp P        &kp B          &kp J       &kp L        &kp U        &kp Y       &kp BSPC
-&mt LALT A   &mt RALT R  &mt LSHFT S  &mt LCTRL T  &mt LGUI G     &mt LGUI M  &mt RCTRL N  &mt LSHFT E  &mt RALT I  &mt LALT O
-&mt LSHFT Z  &kp X       &kp C        &kp D        &kp V          &kp K       &kp H        &kp COMMA    &kp DOT     &kp SLASH
-                                      &lt 6 ENTER  &lt 4 SPACE    &lt 4 TAB   &lt 5 ESC
+&kp Q        &kp W       &kp F        &kp P             &kp B               &kp J           &kp L           &kp U        &kp Y       &kp BSPC
+&mt LALT A   &mt RALT R  &mt LSHFT S  &mt LCTRL T       &mt LGUI G          &mt LGUI M      &mt RCTRL N     &mt LSHFT E  &mt RALT I  &mt LALT O
+&mt LSHFT Z  &kp X       &kp C        &kp D             &kp V               &kp K           &kp H           &kp COMMA    &kp DOT     &kp SLASH
+                                      &lt NUMBER ENTER  &lt ARROWS SPACE    &lt ARROWS TAB  &lt SYMBOL ESC
             >;
         };
 
         qwerty_layer {
-            // ------------------------------------------------------------------------------------------------------------------
+            // -------------------------------------------------------------------------------------------------------------------
             // |    Q    |    W    |    E    |    R    |    T    |            |    Y    |    U    |    I    |    O    |    P    |
             // |    A    |    S    |    D    |    F    |    G    |            |    H    |    J    |    K    |    L    |    ;    |
             // |    Z    |    X    |    C    |    V    |    B    |            |    N    |    M    |    ,    |    .    |    /    |
             //                               | NUM/ENT | ARR/SPC |            | ARR/TAB | SYM/ESC |
 
             bindings = <
-&kp Q       &kp W       &kp E        &kp R        &kp T          &kp Y       &kp U        &kp I        &kp O       &kp P
-&mt LALT A  &mt RALT S  &mt LSHFT D  &mt LCTRL F  &mt LGUI G     &mt LGUI H  &mt RCTRL J  &mt LSHFT K  &mt RALT L  &mt LALT SEMI
-&kp Z       &kp X       &kp C        &kp V        &kp B          &kp N       &kp M        &kp COMMA    &kp DOT     &kp SLASH
-                                     &lt 6 ENTER  &lt 4 SPACE    &lt 4 TAB   &lt 5 ESC
+&kp Q       &kp W       &kp E        &kp R             &kp T               &kp Y           &kp U           &kp I        &kp O       &kp P
+&mt LALT A  &mt RALT S  &mt LSHFT D  &mt LCTRL F       &mt LGUI G          &mt LGUI H      &mt RCTRL J     &mt LSHFT K  &mt RALT L  &mt LALT SEMI
+&kp Z       &kp X       &kp C        &kp V             &kp B               &kp N           &kp M           &kp COMMA    &kp DOT     &kp SLASH
+                                     &lt NUMBER ENTER  &lt ARROWS SPACE    &lt ARROWS TAB  &lt SYMBOL ESC
             >;
         };
 
         game_layer {
-            // ------------------------------------------------------------------------------------------------------------------
-            // |   TAB   |    1    |    2    |    3    |    4    |            |    B    |    P    |    M    |    I    |   ESC   |
-            // |  LSHFT  |    Q    |    W    |    E    |    R    |            |    G    |    T    |    S 	|    J    |    A    |
-            // |  LCTRL  |    5    |    6    |    D    |    F    |            |    V    |    H    |    C    |    X    |    Z    |
-            //                               |  L_ALT  |  SPACE  |            | COLEMAK | GAME_ALT |
+            // -------------------------------------------------------------------------------------------------------------------
+            // |    Q    |    W    |    E    |    R    |    T    |            |    Y    |    U    |    I    |    O    |    P    |
+            // |    A    |    S    |    D    |    F    |    G    |            |    H    |    J    |    K    |    L    |    ;    |
+            // |    Z    |    X    |    C    |    V    |    B    |            |    N    |    M    |    ,    |    .    |    /    |
+            //                               |SFT/HOME | CTL/END |            |  PG UP  |ALT/PGDN |
 
             bindings = <
-&kp TAB    &kp N1  &kp N2        &kp N3    &kp NUMBER_4    &kp B  &kp P  &kp M  &kp I  &kp ESC
-&kp LSHFT  &kp Q   &kp W         &kp E     &kp R           &kp G  &kp T  &kp S  &kp J  &kp A
-&kp LCTRL  &kp N5  &kp NUMBER_6  &kp D     &kp F           &kp V  &kp H  &kp C  &kp X  &kp Z
-                                 &kp LALT  &kp SPACE       &to 0  &to 3
-            >;
-        };
-
-        game_alt_layer {
-            // ------------------------------------------------------------------------------------------------------------------
-            // |   ESC   |   HOME  |   ⬆   |  PG_UP  |   F13   |            |   F16   |   F7    |   F8    |   F9    |   F10   |
-            // |   F1    |    ←    |    ↓   |    →    |   F14   |            |   F17   |   F4    |   F5    |   F6    |   F11   |
-            // |   F7    |   END   |   F4   |  PG_DN  |   F15   |            |   F18   |   F1    |   F2    |   F3    |   F12   |
-            //                              |  SHIFT  |   CTRL  |            |   F19   |   F20   |
-
-            bindings = <
-&kp ESC   &kp HOME  &kp UP    &kp PG_UP  &kp F13      &kp F16  &kp F7   &kp F8  &kp F9  &kp F10
-&kp F1    &kp LEFT  &kp DOWN  &kp RIGHT  &kp F14      &kp F17  &kp F4   &kp F5  &kp F6  &kp F11
-&kp F7    &kp END   &kp F4    &kp PG_DN  &kp F15      &kp F18  &kp F1   &kp F2  &kp F3  &kp F12
-                               &kp LSHFT  &kp LCTRL    &kp F19  &kp F20
+&kp Q  &kp W  &kp E  &kp R           &kp T            &kp Y      &kp U           &kp I      &kp O    &kp P
+&kp A  &kp S  &kp D  &kp F           &kp G            &kp H      &kp J           &kp K      &kp L    &kp SEMI
+&kp Z  &kp X  &kp C  &kp V           &kp B            &kp N      &kp M           &kp COMMA  &kp DOT  &kp SLASH
+                     &mt LSHFT HOME  &mt LCTRL END    &kp PG_UP  &mt RALT PG_DN
             >;
         };
 
         arrows_layer {
-            // ------------------------------------------------------------------------------------------------------------------
+            // -------------------------------------------------------------------------------------------------------------------
             // |   ESC   |   BSPC  |   DEL   |  ENTER  | CTRL Y  |            | PG UP   |   HOME  |    ⬆    |   END   |   BSPC  |
             // |   TAB   |  LALT   |  LSHFT  |  LCTRL  |  LGUI   |            | PG DN   |    ⬅    |    ⬇    |    →    |   CAPS  |
             // | CTRL Z  | CTRL X  | CTRL C  | CTRL D  | CTRL V  |            |    [    |   5  ←  |    ⬇    |   5  →  |    ]    |
             //                               |ARRM/ENTE|  SPACE  |            |   TAB   | NUM/ESC |
 
             bindings = <
-&kp ESC    &kp BSPC   &kp DEL    &kp ENTER    &kp LC(Y)    &kp PG_UP  &kp HOME   &kp UP    &kp END    &kp BSPC
-&kp TAB    &kp LALT   &kp LSHFT  &kp LCTRL    &kp LGUI     &kp PG_DN  &kp LEFT   &kp DOWN  &kp RIGHT  &kp CAPS
-&kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(D)    &kp LC(V)    &kp LBKT   &left_5    &kp DOWN  &right_5   &kp RBKT
-                                 &lt 7 ENTER  &kp SPACE    &kp TAB    &lt 6 ESC
+&kp ESC    &kp BSPC   &kp DEL    &kp ENTER                &kp LC(Y)    &kp PG_UP  &kp HOME        &kp UP    &kp END    &kp BSPC
+&kp TAB    &kp LALT   &kp LSHFT  &kp LCTRL                &kp LGUI     &kp PG_DN  &kp LEFT        &kp DOWN  &kp RIGHT  &kp CAPS
+&kp LC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(D)                &kp LC(V)    &kp LBKT   &left_5         &kp DOWN  &right_5   &kp RBKT
+                                 &lt ARROWS_MIRROR ENTER  &kp SPACE    &kp TAB    &lt NUMBER ESC
             >;
         };
 
         symbol_layer {
-            // ------------------------------------------------------------------------------------------------------------------
+            // -------------------------------------------------------------------------------------------------------------------
             // |    `    |    '    |    "    |    #    |    $    |            |    &    |    @    |    (    |    )    |   BSPC  |
             // |    _    |    -    |    +    |    =    |    \    |            |    |    |    :    |    {    |    }    |    ?    |
             // |    [    |    /    |    *    |    %    |    ]    |            |    ~    |    ;    |    <    |    >    |    !    |
-            //                               | SYS/ENT |  SPACE  |            | NUM/TAB |         | 
+            //                               | SYS/ENT |  SPACE  |            | NUM/TAB |         |
 
             bindings = <
-&kp GRAVE       &kp SQT    &kp DQT       &kp HASH     &kp DOLLAR       &kp AMPS   &kp AT_SIGN    &kp LPAR  &kp RPAR  &kp BSPC
-&kp UNDERSCORE  &kp MINUS  &kp PLUS      &kp EQUAL    &kp BACKSLASH    &kp PIPE   &kp COLON      &kp LBRC  &kp RBRC  &kp QMARK
-&kp LBKT        &kp SLASH  &kp ASTERISK  &kp PERCENT  &kp RBKT         &kp TILDE  &kp SEMICOLON  &kp LT    &kp GT    &kp EXCL
-                                         &lt 8 ENTER  &kp SPACE        &lt 6 TAB  &none
+&kp GRAVE       &kp SQT    &kp DQT       &kp HASH          &kp DOLLAR       &kp AMPS        &kp AT_SIGN    &kp LPAR  &kp RPAR  &kp BSPC
+&kp UNDERSCORE  &kp MINUS  &kp PLUS      &kp EQUAL         &kp BACKSLASH    &kp PIPE        &kp COLON      &kp LBRC  &kp RBRC  &kp QMARK
+&kp LBKT        &kp SLASH  &kp ASTERISK  &kp PERCENT       &kp RBKT         &kp TILDE       &kp SEMICOLON  &kp LT    &kp GT    &kp EXCL
+                                         &lt SYSTEM ENTER  &kp SPACE        &lt NUMBER TAB  &none
             >;
         };
 
         number_layer {
-            // ------------------------------------------------------------------------------------------------------------------
+            // -------------------------------------------------------------------------------------------------------------------
             // |   ESC   |    .    |    ,    |   ENT   |    $    |            |    0    |    7    |    8    |    9    |   BSPC  |
             // |    _    |    -    |    +    |    =    |    ^    |            |    -    |    4    |    5    |    6    |    +    |
             // |    [    |    /    |    *    |    %    |    ]    |            |    /    |    1    |    2    |    3    |    *    |
             //                               | FMW/ENT |ARRM/SPAC|            |  SPACE  |  SYS/0  |
 
             bindings = <
-&kp ESC         &kp DOT    &kp COMMA     &kp ENTER    &kp DOLLAR     &kp N0     &kp N7    &kp N8  &kp N9  &kp BSPC
-&kp UNDERSCORE  &kp MINUS  &kp PLUS      &kp EQUAL    &kp CARET      &kp MINUS  &kp N4    &kp N5  &kp N6  &kp PLUS
-&kp LBKT        &kp SLASH  &kp ASTERISK  &kp PERCENT  &kp RBKT       &kp SLASH  &kp N1    &kp N2  &kp N3  &kp ASTERISK
-                                         &lt 9 ENTER  &lt 7 SPACE    &kp SPACE  &lt 8 N0
+&kp ESC         &kp DOT    &kp COMMA     &kp ENTER         &kp DOLLAR                 &kp N0     &kp N7         &kp N8  &kp N9  &kp BSPC
+&kp UNDERSCORE  &kp MINUS  &kp PLUS      &kp EQUAL         &kp CARET                  &kp MINUS  &kp N4         &kp N5  &kp N6  &kp PLUS
+&kp LBKT        &kp SLASH  &kp ASTERISK  &kp PERCENT       &kp RBKT                   &kp SLASH  &kp N1         &kp N2  &kp N3  &kp ASTERISK
+                                         &lt FMWARE ENTER  &lt ARROWS_MIRROR SPACE    &kp SPACE  &lt SYSTEM N0
             >;
         };
 
         arrows_mirror_layer {
-            // ------------------------------------------------------------------------------------------------------------------
-            // |  BSPC   |   HOME  |    ⬆    |   END   |  PG UP  |				| CTRL Y  |  ENTER  |   BSPC  |   DEL   |   ESC   |
-            // |  CAPS   |    ⬅    |    ⬇    |    →    |  PG DN  |				|  LGUI   |  LCTRL  |  LSHFT  |  LALT   |   TAB   |
-            // |    [    |  CTL ←  |    ⬇    |  CTL →  |    ]    |				| CTRL V  | CTRL D  | CTRL C  | CTRL X  | CTRL Z  |
-            // 				                 |         |         |				|   TAB   |   ESC   |
+            // -------------------------------------------------------------------------------------------------------------------
+            // |  BSPC   |   HOME  |    ⬆    |   END   |  PG UP  |            | CTRL Y  |  ENTER  |   BSPC  |   DEL   |   ESC   |
+            // |  CAPS   |    ⬅    |    ⬇    |    →    |  PG DN  |            |  LGUI   |  LCTRL  |  LSHFT  |  LALT   |   TAB   |
+            // |    [    |  CTL ←  |    ⬇    |  CTL →  |    ]    |            | CTRL V  | CTRL D  | CTRL C  | CTRL X  | CTRL Z  |
+            //                               |         |         |            |   TAB   |   ESC   |
 
             bindings = <
 &kp BSPC  &kp HOME      &kp UP    &kp END        &kp PG_UP    &kp LC(Y)  &kp ENTER  &kp BSPC   &kp DEL    &kp ESC
@@ -195,7 +179,7 @@
         };
 
         system_layer {
-            // ------------------------------------------------------------------------------------------------------------------
+            // -------------------------------------------------------------------------------------------------------------------
             // |   INS   |   PREV  |  PAUSE  |   NEXT  |  POWER  |            |   WWW   |   F7    |   F8    |   F9    |   F10   |
             // |  PSCRN  |  LALT   |  LSHFT  |  LCTRL  |  LGUI   |            |  CALC   |   F4    |   F5    |   F6    |   F11   |
             // |   MUTE  | VOL DN  |  VOL UP |  BRI UP | BRI DN  |            |  FILES  |   F1    |   F2    |   F3    |   F12   |
@@ -205,22 +189,22 @@
 &kp INS     &kp C_PREV    &kp C_PLAY_PAUSE  &kp C_NEXT    &kp C_PWR       &kp C_AL_WWW    &kp F7  &kp F8  &kp F9  &kp F10
 &kp PSCRN   &kp LALT      &kp LSHFT         &kp LCTRL     &kp LGUI        &kp C_AL_CALC   &kp F4  &kp F5  &kp F6  &kp F11
 &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP      &kp C_BRI_DN  &kp C_BRI_UP    &kp C_AL_FILES  &kp F1  &kp F2  &kp F3  &kp F12
-                                            &none         &mo 9           &mo 9           &none
+                                            &none         &mo FMWARE      &mo FMWARE      &none
             >;
         };
 
         fmware_layer {
-            // ------------------------------------------------------------------------------------------------------------------
-            // |  RESET  |GAME_ALT |         |         |         |            | OUT USB | OUT BT  |BT CLEAR |         |  RESET  |
-            // |  RESET  |  GAME   |  QWERTY |  COLMAK |         |            |         |  BT 3   |   BT 4  |         |  RESET  |
+            // -------------------------------------------------------------------------------------------------------------------
+            // |  RESET  |  GAME   | QWERTY  |  COLMAK |         |            | OUT USB | OUT BT  |BT CLEAR |         |  RESET  |
+            // |  RESET  |  GAME   | QWERTY  |  COLMAK |         |            |         |  BT 3   |   BT 4  |         |  RESET  |
             // |  BOOT   |         |         |         |         |            |         |  BT 0   |   BT 1  |   BT 2  |  BOOT   |
             //                               |         |         |            |         |         |
 
             bindings = <
-&sys_reset   &to 3  &none  &none  &none    &out OUT_USB  &out OUT_BLE  &bt BT_CLR    &none         &sys_reset
-&sys_reset   &to 2  &to 1  &to 0  &none    &none         &bt BT_SEL 3  &bt BT_SEL 4  &none         &sys_reset
-&bootloader  &none  &none  &none  &none    &none         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bootloader
-                           &none  &none    &none         &none
+&sys_reset   &to GAME  &to QWERTY  &to COLMAK  &none    &out OUT_USB  &out OUT_BLE  &bt BT_CLR    &none         &sys_reset
+&sys_reset   &to GAME  &to QWERTY  &to COLMAK  &none    &none         &bt BT_SEL 3  &bt BT_SEL 4  &none         &sys_reset
+&bootloader  &none     &none       &none       &none    &none         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bootloader
+                                   &none       &none    &none         &none
             >;
         };
     };

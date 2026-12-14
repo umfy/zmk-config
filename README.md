@@ -45,8 +45,7 @@ The most used symbols are in accessible places and many of the key posions are t
 // |    `    |    '    |    "    |    #    |    $    |            |    &    |    @    |    (    |    )    |   BSPC  |
 // |    _    |    -    |    +    |    =    |    \    |            |    |    |    :    |    {    |    }    |    ?    |
 // |    [    |    /    |    *    |    %    |    ]    |            |    ~    |    ;    |    <    |    >    |    !    |
-//                               | SYS/ENT |  SPACE  |            | NUM/TAB |         | 
-		bindings = <
+//                               | SYS/ENT |  SPACE  |            | NUM/TAB |         |
 ```
 ## Number
 Operators like =, +, -, *, / keep their placement just like in Symbol layer.
@@ -71,8 +70,8 @@ Enter and Escape are placed like in the Arrows layer.
 Select basic keyboard layout and bluetooth options. Reset and Bootloader options for both halves of the keyboard.
 ```
 // ------------------------------------------------------------------------------------------------------------------
-// |  RESET  |GAME_ALT |         |         |         |            | OUT USB | OUT BT  |BT CLEAR |         |  RESET  |
-// |  RESET  |  GAME   |  QWERTY |  COLMAK |         |            |         |  BT 3   |   BT 4  |         |  RESET  |
+// |  RESET  |  GAME   | QWERTY  |  COLMAK |         |            | OUT USB | OUT BT  |BT CLEAR |         |  RESET  |
+// |  RESET  |  GAME   | QWERTY  |  COLMAK |         |            |         |  BT 3   |   BT 4  |         |  RESET  |
 // |  BOOT   |         |         |         |         |            |         |  BT 0   |   BT 1  |   BT 2  |  BOOT   |
 //                               |         |         |            |         |         |
 ```
@@ -86,20 +85,13 @@ Select basic keyboard layout and bluetooth options. Reset and Bootloader options
 //                               | NUM/ENT | ARR/SPC |            | ARR/TAB | SYM/ESC |
 ```
 ## Gaming
-League of Legends
+Plain QWERTY without homerow mods, so letters can be held down in games.
+Left thumbs: hold for Shift/Ctrl, tap for Home/End. Right thumbs: Page Up, and Page Down on tap / right Alt on hold.
+Press Z+X+C+V together to go back to Colemak.
 ```
 // ------------------------------------------------------------------------------------------------------------------
-// |   TAB   |    1    |    2    |    3    |    4    |            |    B    |    P    |    M    |    I    |   ESC   |
-// |  LSHFT  |    Q    |    W    |    E    |    R    |            |    G    |    T    |    S 	|    J    |    A    |
-// |  LCTRL  |    5    |    6    |    D    |    F    |            |    V    |    H    |    C    |    X    |    Z    |
-//                               |  L_ALT  |  SPACE  |            |GAME_ALT | COLEMAK |
-```
-## Gaming alt
-Tibia
-```
-// ------------------------------------------------------------------------------------------------------------------
-// |   ESC   |    N7   |    N8   |    N9   |   F16   |            |   F13   |   F7    |   F8    |   F9    |   F10   |
-// |   TAB   |    N4   |    N5   |    N6   |   F17   |            |   F14   |   F4    |   F5 	|   F6    |   F11   |
-// |  ENTER  |    N1   |    N2   |    N3   |   F18   |            |   F15   |   F1    |   F2    |   F3    |   F12   |
-//                               |  L_ALT  |   CTRL  |            |   GAME  |  SHIFT  |
+// |    Q    |    W    |    E    |    R    |    T    |            |    Y    |    U    |    I    |    O    |    P    |
+// |    A    |    S    |    D    |    F    |    G    |            |    H    |    J    |    K    |    L    |    ;    |
+// |    Z    |    X    |    C    |    V    |    B    |            |    N    |    M    |    ,    |    .    |    /    |
+//                               |SFT/HOME | CTL/END |            |  PG UP  |ALT/PGDN |
 ```
